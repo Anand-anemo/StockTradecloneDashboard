@@ -1,4 +1,5 @@
-
+import { useContext } from "react";
+import { GeneralContext } from "../store/GeneralContext";
 import { Tooltip, Grow } from "@mui/material";
 import { useState } from "react";
 import { watchlist } from "../data/data";
@@ -68,11 +69,11 @@ const WatchListItem = ({ stock }) => {
 };
 
 const WatchListActions = ({ uid }) => {
-  //const generalContext = useContext(GeneralContext);
+  const generalContext = useContext(GeneralContext);
 
-//   const handleBuyClick = () => {
-//     generalContext.openBuyWindow(uid);
-//   };
+  const handleBuyClick = () => {
+    generalContext.openBuyWindow(uid);
+  };
 
   return (
     <span className={styles.actions}>
@@ -84,7 +85,7 @@ const WatchListActions = ({ uid }) => {
           slots={{
           transition: Fade,
         }}
-          //onClick={handleBuyClick}
+          onClick={handleBuyClick}
         >
           <button className={styles.buy}>Buy</button>
         </Tooltip>

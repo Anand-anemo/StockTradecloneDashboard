@@ -1,12 +1,21 @@
-
+import { useState, useEffect } from "react";
 import { positions } from "../data/data";
-import styles from './Holdings.module.css';
+import styles from "./Holdings.module.css";
+import axios from "axios";
 function Positions() {
-    return ( 
-         <>
-      <h3 className={styles.title}>Positions ({positions.length})</h3>
+  const [allPositions,setAllPositions]=useState([]);
+  
+  useEffect(()=>{
+    axios.get('http://localhost:8080/allpositions').then((res)=>{
+      setAllPositions(res.data);
+    })
+  },[])
+  return (
+    
+    <>
+      <h3 className={styles.title}>Positions ({allPositions.length})</h3>
 
-      <div className={styles['order-table']}>
+      <div className={styles["order-table"]}>
         <table>
           <tr>
             <th>Product</th>
@@ -18,7 +27,7 @@ function Positions() {
             <th>Chg.</th>
           </tr>
 
-          {positions.map((stock, index) => {
+          {allPositions.map((stock, index) => {
             const curValue = stock.price * stock.qty;
             const isProfit = curValue - stock.avg * stock.qty >= 0.0;
             const profClass = isProfit ? "profit" : "loss";
@@ -41,7 +50,7 @@ function Positions() {
         </table>
       </div>
     </>
-     );
+  );
 }
 
 export default Positions;

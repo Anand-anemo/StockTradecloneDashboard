@@ -1,11 +1,23 @@
 
+import { useState, useEffect } from "react";
 import { holdings } from "../data/data";
 import styles from './Holdings.module.css';
+import axios from 'axios'
 
 function Holdings() {
+
+ const [allholdings,setAllHoldings] =useState([]);
+
+ useEffect(()=>{
+
+  axios.get("http://localhost:8080/allholdings").then((res)=>{
+    setAllHoldings(res.data);
+  })
+
+ },[])
     return ( <>
 
-    <h3 className={styles.title}>Holdings ({holdings.length})</h3>
+    <h3 className={styles.title}>Holdings ({allholdings.length})</h3>
     <div className={styles['order-table']}>
         <table>
             <tr>
@@ -18,7 +30,7 @@ function Holdings() {
                 <th>Net chg.</th>
                 <th>Day chg.</th>
             </tr>
-              {holdings.map((stock, index) => {
+              {allholdings.map((stock, index) => {
             const curValue = stock.price * stock.qty;
             const isProfit = curValue - stock.avg * stock.qty >= 0.0;
             const profClass = isProfit ? "profit" : "loss";
@@ -41,6 +53,25 @@ function Holdings() {
           })}
         </table>
     </div>
+
+    <div className={styles.row}>
+        <div className={styles.col}>
+          <h5>
+            29,875.<span>55</span>{" "}
+          </h5>
+          <p>Total investment</p>
+        </div>
+        <div className={styles.col}>
+          <h5>
+            31,428.<span>95</span>{" "}
+          </h5>
+          <p>Current value</p>
+        </div>
+        <div className={styles.col}>
+          <h5>1,553.40 (+5.20%)</h5>
+          <p>P&L</p>
+        </div>
+      </div>
 
 
     </> );
