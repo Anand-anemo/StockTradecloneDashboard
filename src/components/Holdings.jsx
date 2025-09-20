@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { holdings } from "../data/data";
 import styles from './Holdings.module.css';
 import axios from 'axios'
+import { VerticalChart } from "./VerticalChart";
 
 function Holdings() {
 
@@ -15,6 +16,37 @@ function Holdings() {
   })
 
  },[])
+
+// const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+const labels=allholdings.map((subArray=>subArray["name"]));
+const data={
+  labels,
+  datasets:[
+    {
+      label:"Stock Price",
+      data:allholdings.map((stock)=>stock.price),
+       backgroundColor: 'rgba(99, 255, 161, 0.5)',
+
+
+    }
+  ]
+}
+
+// export const data = {
+//   labels,
+//   datasets: [
+//     {
+//       label: 'Dataset 1',
+//       data: labels.map(() => faker.datatype.number({ min: 0, max: 1000 })),
+//       backgroundColor: 'rgba(99, 255, 161, 0.5)',
+//     },
+//     {
+//       label: 'Dataset 2',
+//       data: labels.map(() => faker.datatype.number({ min: 0, max: 1000 })),
+//       backgroundColor: 'rgba(53, 162, 235, 0.5)',
+//     },
+//   ],
+// };
     return ( <>
 
     <h3 className={styles.title}>Holdings ({allholdings.length})</h3>
@@ -72,6 +104,8 @@ function Holdings() {
           <p>P&L</p>
         </div>
       </div>
+
+      <VerticalChart data={data}></VerticalChart>
 
 
     </> );
